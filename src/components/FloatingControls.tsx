@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { CHECKOUT_URL, WHATSAPP_PLACEHOLDER } from '../utils/salesPageData';
+import { useLaunchPricing } from '../utils/useLaunchPricing';
 import { ShoppingBag, ArrowRight, MessageCircle, X } from 'lucide-react';
 
 export const FloatingControls: React.FC = () => {
   const [showSticky, setShowSticky] = useState(false);
   const [showWaModal, setShowWaModal] = useState(false);
+  const { promoActive, formattedActivePrice, formattedRegularPrice } = useLaunchPricing();
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show sticky mobile buy button after scrolling 450px
       if (window.scrollY > 450) {
         setShowSticky(true);
       } else {
@@ -20,7 +21,6 @@ export const FloatingControls: React.FC = () => {
   }, []);
 
   const handleWhatsAppClick = (e: React.MouseEvent) => {
-    // If WHATSAPP_PLACEHOLDER is still unconfigured, explain politely in a modal so it doesn't break
     if (WHATSAPP_PLACEHOLDER.startsWith('[')) {
       e.preventDefault();
       setShowWaModal(true);
@@ -72,7 +72,7 @@ export const FloatingControls: React.FC = () => {
             <div className="bg-amber-50 p-3.5 rounded-xl border border-amber-200 text-xs text-amber-950 mb-4">
               <p className="font-bold mb-1">Pour activer ton lien WhatsApp direct :</p>
               <p className="text-[11px] text-neutral-600">
-                Remplace simplement <code className="font-mono font-bold">[LIEN_WHATSAPP]</code> dans le fichier par ton lien wa.me (ex : <code className="font-mono">https://wa.me/2376XXXXXXXX</code>).
+                Remplace simplement <code className="font-mono font-bold">[LIEN_WHATSAPP]</code> par ton lien wa.me (ex : <code className="font-mono">https://wa.me/2376XXXXXXXX</code>).
               </p>
             </div>
             <button
@@ -94,11 +94,13 @@ export const FloatingControls: React.FC = () => {
         <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
           <div className="text-left shrink-0">
             <span className="text-[10px] uppercase font-bold text-neutral-400 block leading-tight">
-              Prix spécial
+              {promoActive ? 'Tarif lancement' : 'Tarif officiel'}
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-black text-[#4A0E17]">2 000 FCFA</span>
-              <span className="text-[11px] line-through text-neutral-400">9 000</span>
+              <span className="text-lg font-black text-[#4A0E17]">{formattedActivePrice}</span>
+              {promoActive && (
+                <span className="text-[11px] line-through text-neutral-400">{formattedRegularPrice}</span>
+              )}
             </div>
           </div>
 

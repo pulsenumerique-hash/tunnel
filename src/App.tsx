@@ -50,15 +50,15 @@ export default function App() {
         {/* Sections 4, 5: Eager Loading pour accrocher immédiatement la visiteuse */}
         <PainAndLoss />
 
-        {/* Sections 6, 7: Révélation (Chaîne en 7 maillons) & La Solution */}
-        <LazySection id="section-6-revelation" minHeight="500px" fallbackTitle="La Chaîne en 7 Maillons">
+        {/* Sections 6, 7: Révélation (Chaîne en 8 maillons) & La Solution IA */}
+        <LazySection id="section-6-revelation" minHeight="500px" fallbackTitle="La Chaîne en 8 Maillons">
           <Suspense fallback={<div className="h-96 animate-pulse bg-amber-50/50 rounded-3xl m-4" />}>
             <RevelationAndChain />
           </Suspense>
         </LazySection>
 
-        {/* Sections 8, 9, 10: Les 6 Outils, Programme 5 parties & Plan 90 Jours */}
-        <LazySection id="section-8-outils" minHeight="600px" fallbackTitle="Boîte à Outils & Programme">
+        {/* Sections 8, 9, 10: Les 10 Outils, Programme 17 chapitres / 8 annexes & Plan 90 Jours */}
+        <LazySection id="section-8-outils" minHeight="600px" fallbackTitle="10 Outils & Programme">
           <Suspense fallback={<div className="h-96 animate-pulse bg-amber-50/50 rounded-3xl m-4" />}>
             <ToolsAndProgram />
           </Suspense>
@@ -71,7 +71,7 @@ export default function App() {
           </Suspense>
         </LazySection>
 
-        {/* Sections 13, 14: Preuve Sociale & Les promoteurs de À Cœur Ouvert */}
+        {/* Sections 13, 14: Preuve Sociale & Ebollo Clarince Delboise Marie */}
         <LazySection id="section-13-preuve-sociale" minHeight="450px" fallbackTitle="Témoignages & L'Auteure">
           <Suspense fallback={<div className="h-96 animate-pulse bg-amber-50/50 rounded-3xl m-4" />}>
             <SocialProofAndAuthor />

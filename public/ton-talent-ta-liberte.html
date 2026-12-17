@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ton talent, ta liberté | Par Ebollo Clarince Delboise Marie</title>
+  <meta name="description" content="Découvre ton talent, ta passion et ta mission, prouve-les, puis transforme-les en revenus avec l'IA et le digital, en 90 jours. Guide pratique PDF remplissable (50 pages) + 10 outils.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { overflow-x: hidden; }
+    body { font-family: 'Poppins', system-ui, sans-serif; background-color: #FAF7F2; color: #241E1E; }
+    h1, h2, h3, h4, .serif-font { font-family: 'Playfair Display', Georgia, serif; }
+    .btn-pulse { position: relative; overflow: hidden; animation: pulse-glow 2.6s infinite ease-in-out; }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 10px 25px -5px rgba(217, 119, 6, 0.4); transform: scale(1); }
+      50% { box-shadow: 0 20px 35px -5px rgba(217, 119, 6, 0.6); transform: scale(1.02); }
+    }
+    @keyframes float-soft {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-9px) scale(1.02); }
+    }
+    @keyframes shimmer-sheen {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    .btn-pulse::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      pointer-events: none;
+    }
+    .btn-pulse:hover::after { animation: shimmer-sheen 0.85s ease forwards; }
+    .float-soft { animation: float-soft 6s infinite ease-in-out; }
+    .feminine-card { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease; }
+    @media (hover: hover) {
+      .feminine-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -15px rgba(91, 21, 39, 0.16); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-pulse, .float-soft, .btn-pulse:hover::after { animation: none !important; }
+      .feminine-card, .reveal { transition: none !important; }
+    }
+    .lazy-section { content-visibility: auto; contain-intrinsic-size: 1px 550px; }
+    .reveal { opacity: 0; transform: translateY(18px) scale(0.99); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .promo-expired .promo-only { display: none !important; }
+    .promo-expired .regular-only { display: block !important; }
+    .regular-only { display: none; }
+  </style>
+</head>
+<body class="antialiased pb-24 md:pb-0">
+
+  <!-- =========================================================================
+       1. BANDEAU D'URGENCE VRAIE (masqué automatiquement après le 10 janv 2027)
+       ========================================================================= -->
+  <div id="launch-banner" class="promo-only bg-[#5B1527] text-white py-2.5 px-4 text-center text-xs md:text-sm font-semibold sticky top-0 z-40 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+      <span>⚡ Prix de lancement <strong>2 000 FCFA</strong> au lieu de <span class="line-through opacity-75">9 000 FCFA</span>, jusqu'au <span class="bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded border border-amber-400/40 font-bold">10 janvier 2027 à 23h59</span></span>
+      <span id="fixed-countdown" class="text-[11px] bg-black/30 text-amber-300 px-2.5 py-0.5 rounded font-mono font-bold"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. HERO SECTION
+       ========================================================================= -->
+  <header class="pt-10 pb-14 px-4 md:px-8 max-w-5xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5B1527]/10 text-[#5B1527] text-xs font-bold uppercase tracking-wider mb-6">
+      ✨ Spécial femmes d'Afrique francophone · Cameroun, Côte d'Ivoire, Sénégal, RDC…
+    </div>
+
+    <h1 class="serif-font text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#4A0E17] leading-tight mb-6">
+      Tu as du talent.<br>
+      <span class="text-[#D97706] italic">Ton compte en banque</span> ne le sait pas encore.
+    </h1>
+
+    <p class="text-base sm:text-xl text-neutral-700 max-w-2xl mx-auto mb-8 leading-relaxed">
+      Découvre ton talent, ta passion et ta mission, prouve-les, puis transforme-les en revenus avec l'IA et le digital, en 90 jours. <strong class="text-neutral-900">Même sans diplôme, sans capital et sans audience.</strong>
+    </p>
+
+    <!-- Bloc Prix dynamique (Avant / Après 10 janvier 2027) -->
+    <div class="promo-only inline-flex items-center gap-4 bg-white border-2 border-amber-300 px-6 py-3.5 rounded-2xl shadow-sm mb-8">
+      <div class="text-left">
+        <span class="text-xs uppercase text-neutral-500 font-bold tracking-wider block">Tarif de lancement jusqu'au 10 janvier 2027</span>
+        <div class="flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-[#4A0E17]">2 000 FCFA</span>
+          <span class="text-lg line-through text-neutral-400">9 000 FCFA</span>
+        </div>
+      </div>
+      <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full border border-emerald-200">-78% (7 000 FCFA économisés)</span>
+    </div>
+    <div class="regular-only inline-flex items-center gap-4 bg-white border-2 border-amber-300 px-6 py-3.5 rounded-2xl shadow-sm mb-8">
+      <div class="text-left">
+        <span class="text-xs uppercase text-neutral-500 font-bold tracking-wider block">Tarif officiel du guide complet</span>
+        <span class="text-3xl font-extrabold text-[#4A0E17]">9 000 FCFA</span>
+      </div>
+    </div>
+
+    <div class="mb-10">
+      <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="btn-pulse min-h-[52px] inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-[#D97706] to-[#B45309] text-white font-extrabold text-base sm:text-xl shadow-xl uppercase">
+        <span>OUI, JE VEUX MON GUIDE (<span class="js-dynamic-price">2 000 FCFA</span>)</span>
+      </a>
+      <p class="text-xs text-neutral-500 mt-3">🔒 Paiement sécurisé Mobile Money (Orange Money, MTN MoMo, Wave) & Carte · PDF remplissable immédiat</p>
+    </div>
+
+    <!-- Mockup CSS du guide 50 pages + 10 outils -->
+    <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-200 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+      <div class="sm:col-span-5 bg-gradient-to-br from-[#4A0E17] via-[#5B1527] to-[#2B060E] rounded-xl p-5 text-white text-left shadow-xl border-l-4 border-amber-400">
+        <div class="flex justify-between text-[10px] text-amber-300 font-bold border-b border-amber-400/30 pb-2 mb-4">
+          <span>PDF REMPLISSABLE</span>
+          <span>50 PAGES</span>
+        </div>
+        <h2 class="serif-font text-2xl font-black text-amber-100 leading-tight mb-2">TON TALENT,<br>TA LIBERTÉ</h2>
+        <p class="text-[11px] text-neutral-300 italic mb-5">De la découverte de soi aux premières clientes en 90 jours avec l'IA</p>
+        <div class="border-t border-amber-400/30 pt-3 flex justify-between items-center text-[10px] text-amber-200">
+          <span>Ebollo Clarince Delboise Marie</span>
+          <span class="font-bold text-amber-300">+ 10 outils</span>
+        </div>
+      </div>
+      <div class="sm:col-span-7 text-left space-y-2 text-xs sm:text-sm text-neutral-700">
+        <p class="font-bold text-[#D97706] uppercase text-xs">Format pratique tout-en-un :</p>
+        <p>✓ <strong>50 pages PDF remplissables</strong> : vrais champs pour écrire directement ou imprimer.</p>
+        <p>✓ <strong>17 chapitres en 5 parties</strong> + diagnostic sur 24 au départ et à la fin.</p>
+        <p>✓ <strong>10 outils prêts à l'emploi</strong> dont 6 scripts WhatsApp & 12 prompts IA.</p>
+        <p>✓ <strong>8 annexes pratiques</strong> adaptées au contexte local (FCFA, Mobile Money).</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. PREUVE RAPIDE -->
+  <section class="border-y border-amber-200 bg-amber-50/70 py-6 px-4">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+      <div class="p-3 bg-white rounded-2xl border border-amber-200/70"><strong class="block text-2xl font-black text-[#5B1527]">17 Chapitres</strong><span class="text-xs text-neutral-600">En 5 parties</span></div>
+      <div class="p-3 bg-white rounded-2xl border border-amber-200/70"><strong class="block text-2xl font-black text-[#D97706]">10 Outils</strong><span class="text-xs text-neutral-600">Dont 12 prompts IA</span></div>
+      <div class="p-3 bg-white rounded-2xl border border-amber-200/70"><strong class="block text-2xl font-black text-[#5B1527]">50 Pages</strong><span class="text-xs text-neutral-600">PDF remplissable</span></div>
+      <div class="p-3 bg-white rounded-2xl border border-amber-200/70"><strong class="block text-2xl font-black text-[#D97706]">90 Jours</strong><span class="text-xs text-neutral-600">Chaîne en 8 maillons</span></div>
+    </div>
+  </section>
+
+  <!-- 4. MIROIR DE LA DOULEUR -->
+  <section class="lazy-section reveal py-16 px-4 max-w-5xl mx-auto">
+    <h2 class="serif-font text-2xl sm:text-4xl font-black text-[#4A0E17] text-center mb-4">Dis-moi franchement… Combien de fois t'es-tu reconnue ?</h2>
+    <p class="text-center text-sm sm:text-base text-neutral-600 max-w-2xl mx-auto mb-10">Si tu te dis « c'est exactement moi », ce n'est pas un hasard : il te manque simplement le chemin entre ce que tu es et ce que tu gagnes.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-neutral-200 shadow-sm">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Constat #1 · « C'est exactement moi »</span>
+          <p class="serif-font text-base sm:text-lg font-bold text-[#3B0A16] italic mt-3 mb-2">« On me répète souvent que je suis très douée pour la cuisine, la couture ou le conseil... mais à la fin du mois, mon compte reste à zéro. »</p>
+          <p class="text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-2">↳ Les compliments font plaisir cinq minutes, mais ils ne paient ni le loyer, ni les frais d'école, ni les urgences.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-neutral-200 shadow-sm">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Constat #2 · « C'est exactement moi »</span>
+          <p class="serif-font text-base sm:text-lg font-bold text-[#3B0A16] italic mt-3 mb-2">« Je sens au fond de moi que je porte quelque chose de grand, mais je ne vis même pas la moitié de mon potentiel. »</p>
+          <p class="text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-2">↳ Cette frustration silencieuse de regarder tes dons dormir pendant que les mois filent.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-neutral-200 shadow-sm">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Constat #3 · « C'est exactement moi »</span>
+          <p class="serif-font text-base sm:text-lg font-bold text-[#3B0A16] italic mt-3 mb-2">« Je dois encore baisser les yeux pour demander 5 000 ou 10 000 FCFA pour mes besoins personnels ou mon propre crédit. »</p>
+          <p class="text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-2">↳ Dépendre entièrement du bon vouloir d'un tiers étouffe ta dignité et ta liberté de femme.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-neutral-200 shadow-sm">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Constat #4 · « C'est exactement moi »</span>
+          <p class="serif-font text-base sm:text-lg font-bold text-[#3B0A16] italic mt-3 mb-2">« Je regarde passer les opportunités autour de moi pendant que des femmes moins douées osent vendre tous les jours sur WhatsApp. »</p>
+          <p class="text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-2">↳ Tu te demandes ce qu'elles ont déclenché que tu n'arrives pas encore à structurer.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-neutral-200 shadow-sm">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Constat #5 · « C'est exactement moi »</span>
+          <p class="serif-font text-base sm:text-lg font-bold text-[#3B0A16] italic mt-3 mb-2">« Mon petit salaire ou ma bourse s'évapore dès le 5 du mois entre le transport, la maison et les imprévus. »</p>
+          <p class="text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-2">↳ Courir du matin au soir pour finir le mois dans la peur du lendemain épuise ton moral.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-neutral-200 shadow-sm">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Constat #6 · « C'est exactement moi »</span>
+          <p class="serif-font text-base sm:text-lg font-bold text-[#3B0A16] italic mt-3 mb-2">« Quand une amie ou une connaissance me demande un service, je n'ose pas fixer un prix de peur qu'on me juge cupide. »</p>
+          <p class="text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-2">↳ Résultat : tu offres ton temps et ton énergie gratuitement, puis tu te retrouves bloquée financièrement.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-neutral-200 shadow-sm">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Constat #7 · « C'est exactement moi »</span>
+          <p class="serif-font text-base sm:text-lg font-bold text-[#3B0A16] italic mt-3 mb-2">« J'ai peur de l'échec, peur du regard moqueur de la famille et je ne sais pas par quel maillon commencer concrètement. »</p>
+          <p class="text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-2">↳ Tu veux agir mais l'absence de méthode claire te garde figée sur place.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-neutral-200 shadow-sm">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded">Constat #8 · « C'est exactement moi »</span>
+          <p class="serif-font text-base sm:text-lg font-bold text-[#3B0A16] italic mt-3 mb-2">« Je vois tout le monde parler d'intelligence artificielle et de digital, mais je pense que c'est trop compliqué pour moi. »</p>
+          <p class="text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-2">↳ Alors que tu as déjà un téléphone et WhatsApp dans tes mains à cet instant précis.</p>
+        </div></div>
+  </section>
+
+  <!-- 5. AGITATION (AVERSION À LA PERTE) -->
+  <section class="lazy-section reveal py-16 px-4 bg-[#4A0E17] text-white text-center">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="serif-font text-2xl sm:text-4xl font-black text-amber-100 mb-6">Chaque mois qui passe sans agir te coûte déjà de l'argent.</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8 text-left">
+        <div class="bg-white/10 p-6 rounded-2xl"><span class="text-xs text-amber-300 font-bold">1 mois d'attente</span><strong class="block text-3xl font-black mt-1">50 000 FCFA</strong><p class="text-xs text-neutral-300 mt-2">Un complément réaliste qui t'échappe.</p></div>
+        <div class="bg-white/10 p-6 rounded-2xl border border-amber-400/50"><span class="text-xs text-amber-300 font-bold">1 an d'attente</span><strong class="block text-3xl font-black text-amber-300 mt-1">600 000 FCFA</strong><p class="text-xs text-neutral-300 mt-2">Plus d'un demi-million non encaissé.</p></div>
+        <div class="bg-white/10 p-6 rounded-2xl"><span class="text-xs text-amber-300 font-bold">5 ans d'attente</span><strong class="block text-3xl font-black text-rose-300 mt-1">3 000 000 FCFA</strong><p class="text-xs text-neutral-300 mt-2">3 millions perdus en hésitations.</p></div>
+      </div>
+      <p class="text-xs text-neutral-300 italic mb-8">* Repère de calcul basé sur un complément de 50 000 FCFA/mois pour mesurer ce que coûte l'attente dans le temps.</p>
+      <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="btn-pulse min-h-[52px] inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white font-extrabold uppercase">J'arrête de perdre ces mois (<span class="js-dynamic-price">2 000 FCFA</span>)</a>
+    </div>
+  </section>
+
+  <!-- 6 & 7. RÉVÉLATION (8 MAILLONS) + LA SOLUTION -->
+  <section class="lazy-section reveal py-16 px-4 max-w-5xl mx-auto">
+    <h2 class="serif-font text-2xl sm:text-4xl font-black text-[#4A0E17] text-center mb-4">Ton problème n'est pas le manque de talent. C'est le manque de chemin entre ce que tu es et ce que tu gagnes.</h2>
+    <p class="text-center text-sm sm:text-base text-neutral-600 max-w-3xl mx-auto mb-10">Découvre <strong>« La chaîne Talent → Liberté en 8 maillons »</strong>. Un téléphone, WhatsApp et un assistant IA suffisent pour commencer dès les 48 prochaines heures.</p>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+      <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 text-center">
+        <span class="inline-block text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mb-2">Maillon 01</span>
+        <h4 class="serif-font font-bold text-[#4A0E17] text-base mb-1">Talent</h4>
+        <p class="text-xs text-neutral-600 leading-snug">Ce que tu sais déjà faire naturellement (cuisine, couture, coiffure, comptabilité, rédaction de CV en 48 h…).</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 text-center">
+        <span class="inline-block text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mb-2">Maillon 02</span>
+        <h4 class="serif-font font-bold text-[#4A0E17] text-base mb-1">Passion</h4>
+        <p class="text-xs text-neutral-600 leading-snug">L'énergie qui te fait aimer ce que tu fais et t'empêche d'abandonner au premier obstacle.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 text-center">
+        <span class="inline-block text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mb-2">Maillon 03</span>
+        <h4 class="serif-font font-bold text-[#4A0E17] text-base mb-1">Mission</h4>
+        <p class="text-xs text-neutral-600 leading-snug">La transformation concrète que tu apportes aux autres et le sens profond de ton activité.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 text-center">
+        <span class="inline-block text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mb-2">Maillon 04</span>
+        <h4 class="serif-font font-bold text-[#4A0E17] text-base mb-1">Preuve</h4>
+        <p class="text-xs text-neutral-600 leading-snug">Des résultats visibles obtenus en 14 jours + ton histoire pour rassurer immédiatement tes futures clientes.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 text-center">
+        <span class="inline-block text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mb-2">Maillon 05</span>
+        <h4 class="serif-font font-bold text-[#4A0E17] text-base mb-1">Offre</h4>
+        <p class="text-xs text-neutral-600 leading-snug">Une promesse claire en une phrase et sur une page qui répond à un besoin urgent du marché.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 text-center">
+        <span class="inline-block text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mb-2">Maillon 06</span>
+        <h4 class="serif-font font-bold text-[#4A0E17] text-base mb-1">Prix</h4>
+        <p class="text-xs text-neutral-600 leading-snug">Un tarif calculé en FCFA (grille à 3 niveaux) qui paie justement ta valeur sans te brader.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 text-center">
+        <span class="inline-block text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mb-2">Maillon 07</span>
+        <h4 class="serif-font font-bold text-[#4A0E17] text-base mb-1">Cliente</h4>
+        <p class="text-xs text-neutral-600 leading-snug">Tes 5 premières clientes payantes trouvées avec la liste de 30 et les 6 scripts WhatsApp.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 text-center">
+        <span class="inline-block text-[10px] font-black uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full mb-2">Maillon 08</span>
+        <h4 class="serif-font font-bold text-[#4A0E17] text-base mb-1">Liberté</h4>
+        <p class="text-xs text-neutral-600 leading-snug">Les paiements Mobile Money réguliers, la règle des 3 comptes et la fierté d'être autonome.</p>
+      </div></div>
+    <div class="text-center">
+      <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[52px] inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white font-extrabold uppercase">Je veux les 8 maillons maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)</a>
+    </div>
+  </section>
+
+  <!-- 8. LES 10 OUTILS -->
+  <section class="lazy-section reveal py-16 px-4 bg-white border-y border-amber-200">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="serif-font text-2xl sm:text-4xl font-black text-[#4A0E17] text-center mb-10">Ce que tu vas construire : tes 10 outils concrets</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">01</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Clarté immédiate</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Détecteur de talents</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Fais enfin l'inventaire clair de tes dons naturels et isole les 3 talents les plus forts que tu utilisais déjà sans leur donner de valeur.</p>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">Ta liste de 10 talents et ton top 3 prioritaire</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">02</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Alignement intérieur</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Boussole de passion</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Arrête de te disperser entre mille envies : identifie ce qui te donne de l'énergie durablement même quand la fatigue arrive.</p>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">Ta passion principale, claire et choisie</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">03</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Sens & Direction</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Carte de mission de vie</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Relie qui tu es à l'impact concret que tu veux laisser autour de toi, pour savoir exactement à qui tu es envoyée.</p>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">Ta mission formulée en une phrase claire</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">04</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Score /20 anti-doute</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Matrice de compétences</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">La matrice qui te dit en 5 minutes quelle compétence vaut vraiment de l'argent sur ton marché local, avant même de dépenser 1 franc.</p>
+          <p class="text-xs font-semibold text-[#5B1527] bg-amber-50/70 p-2.5 rounded-lg border border-amber-200/70 mb-3">🔍 Découvre la formule de notation /20 qui élimine instantanément les fausses bonnes idées.</p>
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">Ta compétence n°1 à monétiser, notée sur 20</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">05</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Crédibilité rapide</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Dossier de preuves</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Ne demande plus qu'on te croie sur parole : construis 3 preuves tangibles en 14 jours et présente-toi avec crédibilité (version WhatsApp, bouche-à-oreille et page).</p>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">Tes 3 preuves concrètes, ton histoire et ta bio en 3 versions</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">06</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Offre irrésistible</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Modèle d'offre en 1 page</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Transforme ton savoir-faire flou en une proposition simple, désirable et compréhensible en 10 secondes par ta cliente idéale.</p>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">Ton offre vendable en une phrase et sur une seule page</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">07</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Rentabilité FCFA</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Calculateur de prix</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Fini de brader ton travail ou de trembler quand on te demande « C'est combien ? ». Fixe tes tarifs en FCFA avec sérénité grâce à 3 options adaptées.</p>
+          <p class="text-xs font-semibold text-[#5B1527] bg-amber-50/70 p-2.5 rounded-lg border border-amber-200/70 mb-3">🔍 La méthode en 6 étapes + grille à 3 niveaux pour que les clientes choisissent ton offre intermédiaire ou premium.</p>
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">Ton prix minimum calculé en 6 étapes + ta grille à 3 niveaux</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">08</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Copier-coller WhatsApp</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Scripts de prospection</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Sache mot pour mot comment lancer la conversation sur WhatsApp ou dans ton réseau sans jamais supplier ni paraître agressive.</p>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">6 messages prêts à envoyer, adaptés à ta voix</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">09</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Accélérateur IA</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Bibliothèque de prompts IA</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Utilise un assistant IA gratuit sur ton téléphone pour clarifier ton offre, rédiger tes statuts WhatsApp et préparer tes réponses en 3 minutes chrono.</p>
+          <p class="text-xs font-semibold text-[#5B1527] bg-amber-50/70 p-2.5 rounded-lg border border-amber-200/70 mb-3">🔍 Tu découvriras la formule exacte du bon prompt pour que l'IA parle avec ta voix, jamais comme un robot.</p>
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">12 prompts prêts à copier pour chaque étape</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-neutral-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-9 h-9 rounded-xl bg-amber-100 text-[#D97706] font-black text-sm flex items-center justify-center">10</span>
+            <span class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Passage à l'action</span>
+          </div>
+          <h3 class="serif-font text-lg font-bold text-[#4A0E17] mb-2">Plan de lancement 90 jours</h3>
+          <p class="text-xs sm:text-sm text-neutral-600 mb-3">Une feuille de route claire semaine après semaine pour tenir le cap jusqu'à ton autonomie financière et garder le rythme sur 12 semaines.</p>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-xl p-3 border border-amber-200/60 text-xs">
+          <strong class="block text-[10px] uppercase text-neutral-500">Livrable obtenu :</strong>
+          <span class="font-semibold text-neutral-800">Calendrier complet, tableau de suivi et revue du dimanche</span>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 9 & 10. PROGRAMME (17 CHAPITRES, 8 ANNEXES) + PLAN 90 JOURS -->
+  <section class="lazy-section reveal py-16 px-4 max-w-5xl mx-auto">
+    <h2 class="serif-font text-2xl sm:text-4xl font-black text-[#4A0E17] text-center mb-8">17 Chapitres en 5 Parties + 8 Annexes</h2>
+    <div class="bg-amber-50 p-5 rounded-2xl border border-amber-200 mb-6 text-xs sm:text-sm"><strong>Avant de commencer :</strong> Diagnostic de départ noté sur 24 (que tu refais à la toute fin dans <em>« Ton engagement et ton score final »</em> pour mesurer ton chemin).</div>
+    <div class="space-y-4 mb-10">
+      <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-lg bg-[#5B1527] text-amber-200 font-bold text-xs uppercase">Partie 1</span>
+          <span class="text-xs font-bold text-neutral-500">Chapitres 1 à 5</span>
+        </div>
+        <h3 class="serif-font text-xl font-bold text-[#4A0E17] mb-2">Se découvrir</h3>
+        <p class="text-sm text-neutral-600 mb-3">Tu poses les bases intérieures et chiffrées : combien te faut-il chaque mois pour être libre, et quelle compétence précise porte ton potentiel financier.</p>
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-950">
+          <strong>Ce que tu auras produit :</strong> Tes croyances limitantes démontées, ton revenu de liberté chiffré, ton top 3 talents, ta passion choisie, ta mission de vie, ton ikigai et ta compétence n°1 notée sur 20.
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-lg bg-[#5B1527] text-amber-200 font-bold text-xs uppercase">Partie 2</span>
+          <span class="text-xs font-bold text-neutral-500">Chapitres 6 à 9</span>
+        </div>
+        <h3 class="serif-font text-xl font-bold text-[#4A0E17] mb-2">Prouver</h3>
+        <p class="text-sm text-neutral-600 mb-3">Tu sors du flou pour écouter la vraie demande du quartier et de ton réseau, sans deviner dans le vide.</p>
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-950">
+          <strong>Ce que tu auras produit :</strong> Tes 3 preuves concrètes bâties en 14 jours, ton histoire + ta bio en 3 versions, ton test U-F-C-P + portrait de cliente idéale, et les résultats de ton enquête de 10 conversations.
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-lg bg-[#5B1527] text-amber-200 font-bold text-xs uppercase">Partie 3</span>
+          <span class="text-xs font-bold text-neutral-500">Chapitres 10 à 13</span>
+        </div>
+        <h3 class="serif-font text-xl font-bold text-[#4A0E17] mb-2">Accélérer avec l'IA et le digital</h3>
+        <p class="text-sm text-neutral-600 mb-3">Un téléphone, WhatsApp Business et ton assistant IA te donnent la force de frappe d'une véritable entreprise, même depuis chez toi.</p>
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-950">
+          <strong>Ce que tu auras produit :</strong> Ton profil IA + maîtrise de la formule du bon prompt, ta présence digitale installée en 7 jours (WhatsApp Business & mini page de vente), ton offre vendable en 1 page et ta grille de prix en 6 étapes.
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-lg bg-[#5B1527] text-amber-200 font-bold text-xs uppercase">Partie 4</span>
+          <span class="text-xs font-bold text-neutral-500">Chapitres 14 et 15</span>
+        </div>
+        <h3 class="serif-font text-xl font-bold text-[#4A0E17] mb-2">Passer à l'action</h3>
+        <p class="text-sm text-neutral-600 mb-3">Finie la théorie : tu engages de vraies conversations bienveillantes et tu encaisses tes premiers acomptes par Orange Money ou MTN MoMo.</p>
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-950">
+          <strong>Ce que tu auras produit :</strong> Ta liste de 30 contacts, tes 6 scripts de prospection envoyés pour décrocher tes cinq premières clientes, ton tunnel de vente en 5 étapes et ta semaine type de contenu.
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-lg bg-[#5B1527] text-amber-200 font-bold text-xs uppercase">Partie 5</span>
+          <span class="text-xs font-bold text-neutral-500">Chapitres 16 et 17</span>
+        </div>
+        <h3 class="serif-font text-xl font-bold text-[#4A0E17] mb-2">Durer et rayonner</h3>
+        <p class="text-sm text-neutral-600 mb-3">Tu transformes tes premières ventes en activité durable et saine, qui respecte ton foyer et sécurise ton avenir.</p>
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-950">
+          <strong>Ce que tu auras produit :</strong> Ton plan de lancement sur 90 jours, la mise en place de la règle des 3 comptes, ton échelle de croissance et ta feuille de route à 12 mois.
+        </div>
+      </div></div>
+    <h3 class="serif-font text-2xl font-bold text-[#4A0E17] mb-4">Les 8 Annexes incluses (A à H)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+      <div class="bg-white p-4 rounded-xl border border-amber-200/70">
+        <h4 class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">Annexe A : Tableau de suivi sur 12 semaines</h4>
+        <p class="text-xs text-neutral-600">Pour piloter tes actions semaine après semaine sans jamais perdre le fil.</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-amber-200/70">
+        <h4 class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">Annexe B : Modèle de reçu</h4>
+        <p class="text-xs text-neutral-600">Un modèle professionnel prêt à envoyer après chaque paiement Mobile Money.</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-amber-200/70">
+        <h4 class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">Annexe C : 30 idées de contenus</h4>
+        <p class="text-xs text-neutral-600">Un mois entier d'idées simples pour tes statuts WhatsApp et publications.</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-amber-200/70">
+        <h4 class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">Annexe D : 12 objections et réponses</h4>
+        <p class="text-xs text-neutral-600">Quoi répondre mot pour mot face à « c'est trop cher », « je réfléchis » ou « fais-moi crédit ».</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-amber-200/70">
+        <h4 class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">Annexe E : Dix talents transformés en offres</h4>
+        <p class="text-xs text-neutral-600">Des exemples concrets (couture, cuisine, coiffure, comptabilité, rédaction de CV en 48 h…) pour t'inspirer.</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-amber-200/70">
+        <h4 class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">Annexe F : Bibliothèque de prompts IA</h4>
+        <p class="text-xs text-neutral-600">Les 12 prompts prêts à copier-coller pour décupler ta vitesse d'exécution.</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-amber-200/70">
+        <h4 class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">Annexe G : Carte de mission à imprimer</h4>
+        <p class="text-xs text-neutral-600">Ta déclaration de mission à garder sous les yeux chaque matin.</p>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-amber-200/70">
+        <h4 class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">Annexe H : Check-list de lancement</h4>
+        <p class="text-xs text-neutral-600">La liste de contrôle complète avant de lancer ton offre au public.</p>
+      </div></div>
+
+    <div class="bg-[#FAF7F2] rounded-3xl p-6 sm:p-8 border border-amber-300 text-center">
+      <h3 class="serif-font text-2xl font-black text-[#4A0E17] mb-4">Plan 90 Jours en 3 temps : Fondations · Ventes · Régularité</h3>
+      <p class="text-sm text-neutral-700 max-w-2xl mx-auto mb-6">Jalon du plan : <strong>5 clientes payantes cumulées à la semaine 8</strong> pour rythmer ta progression étape par étape pendant tes 90 jours d'action.</p>
+      <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[52px] inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white font-extrabold uppercase">Je démarre mon plan 90 jours (<span class="js-dynamic-price">2 000 FCFA</span>)</a>
+    </div>
+  </section>
+
+  <!-- 11 & 12. POUR QUI / PAS POUR QUI + PROJECTION 90 JOURS -->
+  <section class="lazy-section reveal py-16 px-4 bg-[#4A0E17] text-white">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="serif-font text-2xl sm:text-4xl font-black text-amber-100 text-center mb-6">Ce guide est pour la femme prête à passer à l'action</h2>
+      <p class="text-center text-sm text-amber-200 mb-8">Que tu croies en Dieu, en l'univers, ou que tu cherches encore, ce guide est pour toi.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 text-sm">
+        <div class="bg-white/10 p-6 rounded-2xl border border-emerald-400/40">
+          <h3 class="serif-font text-xl font-bold text-emerald-300 mb-3">✓ Pour toi si :</h3>
+          <p>Étudiante, salariée insatisfaite, maman, jeune diplômée, femme au foyer ou petite entrepreneure prête à agir 48 h par chapitre.</p>
+        </div>
+        <div class="bg-white/10 p-6 rounded-2xl border border-rose-400/40">
+          <h3 class="serif-font text-xl font-bold text-rose-300 mb-3">✕ Pas pour toi si :</h3>
+          <p>Tu attends un miracle sans ouvrir le guide ni contacter la moindre cliente.</p>
+        </div>
+      </div>
+      <div class="bg-black/30 p-6 rounded-2xl text-center">
+        <h3 class="serif-font text-2xl font-bold text-amber-200 mb-2">Imagine-toi dans 90 jours…</h3>
+        <p class="text-sm text-neutral-200">La notification Mobile Money d'une cliente satisfaite, la liberté de dire non, et la fierté devant ta famille.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 & 14. TÉMOIGNAGES DES CLIENTES + AUTEURE -->
+  <section class="lazy-section reveal py-16 px-4 max-w-5xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-black uppercase tracking-wider mb-3 border border-emerald-300">Expériences & Résultats Concrets</span>
+      <h2 class="serif-font text-2xl sm:text-4xl font-black text-[#4A0E17] mb-3">Elles ont décidé de passer à l'action. Voici leurs témoignages.</h2>
+      <p class="text-sm sm:text-base text-neutral-600">Découvre ce que ces femmes ont vécu, les outils qui ont déclenché le déclic chez elles et les changements concrets qu'elles constatent aujourd'hui.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+      <article class="bg-white rounded-3xl p-6 sm:p-7 border border-amber-200 shadow-md flex flex-col justify-between text-left">
+        <div>
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-4 border-b border-amber-100">
+            <div>
+              <h3 class="serif-font text-xl font-black text-[#4A0E17]">Sandrine M.</h3>
+              <p class="text-xs font-semibold text-neutral-600 mt-0.5">📍 Douala (Bonamoussadi), Cameroun</p>
+              <p class="text-[11px] font-bold text-[#5B1527] mt-1">Pâtisserie maison & commandes sur WhatsApp</p>
+            </div>
+            <span class="text-[11px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">✓ Lectrice du guide</span>
+          </div>
+          <p class="inline-block text-[11px] font-bold text-amber-950 bg-amber-50 border border-amber-200 px-3 py-1 rounded-lg mb-4">✨ Déclic : Matrice de compétences (/20) & Calculateur de prix en 6 étapes</p>
+          <blockquote class="text-sm text-neutral-700 leading-relaxed mb-5 italic">« Avant ce guide, je passais mes week-ends en cuisine pour la famille et les amies sans oser demander un prix juste. Avec le calculateur de prix en 6 étapes et la grille à 3 niveaux, j'ai enfin compris comment calculer mes charges en FCFA sans culpabiliser. Tout est clair, pratique et adapté à notre réalité ici. »</blockquote>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 space-y-1">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[#D97706] block">Changement concret rapporté</span>
+          <p class="text-xs sm:text-sm font-bold text-[#4A0E17]">✓ A structuré 3 formules claires et encaissé ses premiers acomptes par Orange Money.</p>
+          <p class="text-[11px] text-neutral-500">Point de départ : Offrait presque ses gâteaux aux proches par peur de fixer un vrai tarif.</p>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-3xl p-6 sm:p-7 border border-amber-200 shadow-md flex flex-col justify-between text-left">
+        <div>
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-4 border-b border-amber-100">
+            <div>
+              <h3 class="serif-font text-xl font-black text-[#4A0E17]">Aïssatou D.</h3>
+              <p class="text-xs font-semibold text-neutral-600 mt-0.5">📍 Dakar (Parcelles Assainies), Sénégal</p>
+              <p class="text-[11px] font-bold text-[#5B1527] mt-1">Jeune diplômée · Rédaction de CV et lettres en 48 h</p>
+            </div>
+            <span class="text-[11px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">✓ Lectrice du guide</span>
+          </div>
+          <p class="inline-block text-[11px] font-bold text-amber-950 bg-amber-50 border border-amber-200 px-3 py-1 rounded-lg mb-4">✨ Déclic : Dossier de preuves en 14 jours & les 12 prompts IA prêts à copier</p>
+          <blockquote class="text-sm text-neutral-700 leading-relaxed mb-5 italic">« Je venais de finir mes études et je pensais qu'il fallait un local ou beaucoup d'argent pour démarrer. Le Dossier de preuves en 14 jours et les 12 prompts IA m'ont débloquée en un week-end. J'ai pu formuler mon offre sur une seule page directement depuis mon téléphone et répondre aux attentes réelles des gens autour de moi. »</blockquote>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 space-y-1">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[#D97706] block">Changement concret rapporté</span>
+          <p class="text-xs sm:text-sm font-bold text-[#4A0E17]">✓ A lancé son offre depuis son téléphone et accompagné ses 4 premiers clients.</p>
+          <p class="text-[11px] text-neutral-500">Point de départ : Craignait de manquer de légitimité sans bureau ni grand réseau.</p>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-3xl p-6 sm:p-7 border border-amber-200 shadow-md flex flex-col justify-between text-left">
+        <div>
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-4 border-b border-amber-100">
+            <div>
+              <h3 class="serif-font text-xl font-black text-[#4A0E17]">Nadège K.</h3>
+              <p class="text-xs font-semibold text-neutral-600 mt-0.5">📍 Abidjan (Yopougon), Côte d'Ivoire</p>
+              <p class="text-[11px] font-bold text-[#5B1527] mt-1">Maman de 2 enfants · Couture & retouches soignées</p>
+            </div>
+            <span class="text-[11px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">✓ Lectrice du guide</span>
+          </div>
+          <p class="inline-block text-[11px] font-bold text-amber-950 bg-amber-50 border border-amber-200 px-3 py-1 rounded-lg mb-4">✨ Déclic : Règle des 48 heures, 6 scripts WhatsApp & Annexe D (12 objections)</p>
+          <blockquote class="text-sm text-neutral-700 leading-relaxed mb-5 italic">« Entre les enfants et la maison, je repoussais toujours à plus tard. La Règle des 48 heures m'a permis d'avancer 25 minutes le soir sans pression. Ce que j'ai le plus apprécié, ce sont les 6 scripts WhatsApp et l'Annexe D pour répondre avec tact quand une cliente demande crédit ou réduction. Je gère désormais mes paiements avec sérieux. »</blockquote>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 space-y-1">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[#D97706] block">Changement concret rapporté</span>
+          <p class="text-xs sm:text-sm font-bold text-[#4A0E17]">✓ Utilise les acomptes Wave, le modèle de reçu (Annexe B) et la règle des 3 comptes.</p>
+          <p class="text-[11px] text-neutral-500">Point de départ : Manquait de temps et n'osait pas refuser le crédit aux connaissances.</p>
+        </div>
+      </article>
+
+      <article class="bg-white rounded-3xl p-6 sm:p-7 border border-amber-200 shadow-md flex flex-col justify-between text-left">
+        <div>
+          <div class="flex flex-wrap items-start justify-between gap-2 pb-4 mb-4 border-b border-amber-100">
+            <div>
+              <h3 class="serif-font text-xl font-black text-[#4A0E17]">Clarisse N.</h3>
+              <p class="text-xs font-semibold text-neutral-600 mt-0.5">📍 Yaoundé (Bastos), Cameroun</p>
+              <p class="text-[11px] font-bold text-[#5B1527] mt-1">Salariée en reconversion · Organisation & suivi administratif</p>
+            </div>
+            <span class="text-[11px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">✓ Lectrice du guide</span>
+          </div>
+          <p class="inline-block text-[11px] font-bold text-amber-950 bg-amber-50 border border-amber-200 px-3 py-1 rounded-lg mb-4">✨ Déclic : Détecteur de talents, enquête terrain & Plan 90 jours</p>
+          <blockquote class="text-sm text-neutral-700 leading-relaxed mb-5 italic">« J'avais plein d'idées mais mon salaire disparaissait dès le début du mois et je tournais en rond. Le Détecteur de talents dès les premiers chapitres, puis l'enquête des 10 conversations m'ont aidée à choisir une seule compétence prioritaire notée sur 20. Chaque dimanche, je fais mon point et j'avance concrètement. »</blockquote>
+          
+        </div>
+        <div class="bg-[#FAF7F2] rounded-2xl p-4 border border-amber-200/80 space-y-1">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[#D97706] block">Changement concret rapporté</span>
+          <p class="text-xs sm:text-sm font-bold text-[#4A0E17]">✓ A clarifié son offre n°1 et commencé à accompagner de petites commerçantes locales.</p>
+          <p class="text-[11px] text-neutral-500">Point de départ : Hésitait entre 4 idées différentes sans réussir à passer à l'action.</p>
+        </div>
+      </article></div>
+
+    <!-- Appel à l'action naturel après les témoignages -->
+    <div class="bg-gradient-to-br from-[#4A0E17] via-[#5B1527] to-[#3B0A16] rounded-3xl p-7 sm:p-10 text-center text-white shadow-xl border border-amber-400/30 mb-12">
+      <p class="serif-font text-xl sm:text-3xl font-black text-amber-100 max-w-2xl mx-auto leading-snug mb-6">
+        Tu peux toi aussi commencer à transformer tes talents en un projet concret. Découvre le guide et passe à l'action.
+      </p>
+      <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="btn-pulse min-h-[52px] inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white font-extrabold text-base sm:text-lg uppercase shadow-xl">
+        JE VEUX MON GUIDE
+      </a>
+      <p class="text-xs text-amber-200/90 mt-3">🔒 Accès immédiat au PDF remplissable (50 pages) · Paiement Mobile Money & Carte</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+      <div class="bg-[#FAF7F2] p-4 rounded-2xl border border-amber-100">
+        <p class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">« Je crains d'acheter un PDF plein de belles phrases générales qui ne m'aide pas concrètement... »</p>
+        <p class="text-xs text-neutral-700 leading-relaxed"><strong>Réponse :</strong> Chaque chapitre se termine par la Règle des 48 heures : une action précise à poser tout de suite. Le PDF de 50 pages est remplissable (de vrais champs pour écrire directement sur ton téléphone ou après impression) et il inclut 10 outils complets pour passer du flou à une offre vendable.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] p-4 rounded-2xl border border-amber-100">
+        <p class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">« Je ne sais pas utiliser l'intelligence artificielle, est-ce que je vais être larguée ? »</p>
+        <p class="text-xs text-neutral-700 leading-relaxed"><strong>Réponse :</strong> Si tu sais envoyer un message sur WhatsApp, tu sais utiliser les 12 prompts fournis dans le guide. Tout est expliqué pas à pas dans la Partie 3 avec la formule exacte du bon prompt à copier-coller.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] p-4 rounded-2xl border border-amber-100">
+        <p class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">« Est-ce que ce guide est réservé à une croyance particulière ? »</p>
+        <p class="text-xs text-neutral-700 leading-relaxed"><strong>Réponse :</strong> Pas du tout. Les invitations « Dimension foi » sont totalement facultatives : que tu croies en Dieu, en l'univers, ou que tu cherches encore, ce guide est pour toi et respecte pleinement ton chemin personnel.</p>
+      </div>
+
+      <div class="bg-[#FAF7F2] p-4 rounded-2xl border border-amber-100">
+        <p class="font-bold text-[#5B1527] text-xs sm:text-sm mb-1">« Et si je n'ai encore aucune cliente et zéro visibilité sur les réseaux ? »</p>
+        <p class="text-xs text-neutral-700 leading-relaxed"><strong>Réponse :</strong> La Partie 4 est faite pour démarrer sans audience : tu vas bâtir ta liste de 30 contacts proches et utiliser les 6 scripts WhatsApp doux pour décrocher tes premières commandes sans avoir besoin de payer de publicité.</p>
+      </div></div>
+
+    <div class="feminine-card bg-white rounded-3xl p-6 sm:p-8 border border-rose-200/80 shadow-md grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-4 text-center">
+        <!-- Pour Systeme.io sur un autre domaine, remplace src ci-dessous par l'URL hébergée de ta photo si besoin -->
+        <img src="/assets/aistudio/t_l_chargement__2__3ee715a8.jpg" alt="Ebollo Clarince Delboise Marie" loading="lazy" decoding="async" class="w-44 h-56 mx-auto rounded-2xl object-cover object-top border-4 border-white ring-4 ring-rose-100 shadow-lg" />
+        <h3 class="serif-font text-lg font-bold text-[#4A0E17] mt-3">Ebollo Clarince Delboise Marie</h3>
+      </div>
+      <div class="md:col-span-8 text-sm text-neutral-700 space-y-3">
+        <span class="inline-block text-xs font-bold uppercase text-[#5B1527] bg-rose-50 px-3 py-1 rounded-full border border-rose-200">♥ Biographie & mot de l'auteure</span>
+        <p>Je suis Ebollo Clarince Delboise Marie, auteure et créatrice du guide pratique « Ton talent, ta liberté ». Femme de terrain engagée pour l'autonomie financière féminine, j'ai écouté et accompagné pendant des années des femmes brillantes — étudiantes, mamans, salariées, couturières, pâtissières ou jeunes diplômées — qui portaient de véritables dons sans oser fixer un juste prix ni savoir par où commencer.</p>
+        <p>J'ai compris très tôt que le talent seul ne suffit pas s'il n'est pas relié à une offre claire, des preuves concrètes et des outils adaptés à notre réalité en Afrique francophone : WhatsApp Business, Mobile Money, et aujourd'hui l'intelligence artificielle accessible depuis un simple téléphone.</p>
+        <p>C'est pour combler ce vide qu'est né ce cahier pratique remplissable de 50 pages en 8 maillons : une méthode humaine, structurée et bienveillante, pensée pour qu'aucune femme n'ait plus à garder ses dons sous silence.</p>
+        <p class="italic text-[#4A0E17] bg-rose-50/60 border-l-4 border-rose-400 pl-3 py-2 rounded-r-xl">« Que tu croies en Dieu, en l'univers, ou que tu cherches encore, ce guide a été écrit pour te tendre la main avec bienveillance et exigence. »</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15, 16 & 17. EMPILEMENT DE VALEUR, OFFRE & GARANTIE -->
+  <section class="lazy-section reveal py-16 px-4 bg-amber-50/50 border-y border-amber-200">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="serif-font text-2xl sm:text-4xl font-black text-[#4A0E17] text-center mb-8">Ce que tu reçois aujourd'hui</h2>
+      <div class="bg-white rounded-3xl border border-neutral-200 shadow-lg overflow-hidden mb-10">
+        
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Le Guide pratique PDF remplissable « Ton talent, ta liberté » (50 pages, 17 chapitres en 5 parties)</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">15 000 FCFA</span>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Outils 1, 2 & 3 : Détecteur de talents, Boussole de passion & Carte de mission de vie</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">6 000 FCFA</span>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Outils 4 & 5 : Matrice de compétences (/20) & Dossier de preuves (histoire + bio en 3 versions)</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">6 500 FCFA</span>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Outils 6 & 7 : Modèle d'offre en 1 page & Calculateur de prix en 6 étapes (+ grille à 3 niveaux)</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">8 500 FCFA</span>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Outil 8 : Les 6 Scripts de prospection WhatsApp prêts à envoyer, adaptés à ta voix</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">7 500 FCFA</span>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Outil 9 & Annexe F : Bibliothèque complète des 12 prompts IA prêts à copier-coller</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">7 000 FCFA</span>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Outil 10 & Annexe A : Plan de lancement 90 jours & Tableau de suivi sur 12 semaines</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">6 000 FCFA</span>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Annexe C & D : Les 30 idées de contenus + les 12 objections et réponses mot pour mot</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">6 500 FCFA</span>
+      </div>
+
+      <div class="p-4 flex items-center justify-between gap-4 border-b border-neutral-100">
+        <span class="text-xs sm:text-sm font-semibold text-neutral-800">✓ Annexes B, E, G & H : Modèle de reçu, 10 talents transformés en offres, carte de mission & check-list de lancement</span>
+        <span class="font-mono text-xs sm:text-sm font-bold text-neutral-500 shrink-0">5 500 FCFA</span>
+      </div>
+        <div class="p-6 bg-[#FAF7F2] flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <span class="text-xs text-neutral-500 block">Valeur totale cumulée : <strong class="line-through">68 500 FCFA</strong></span>
+            <span class="promo-only text-xs text-rose-600 font-bold">Prix normal : <span class="line-through">9 000 FCFA</span></span>
+          </div>
+          <div class="text-right">
+            <span class="text-3xl font-black text-[#4A0E17] js-dynamic-price">2 000 FCFA</span>
+            <span class="promo-only block text-xs text-emerald-700 font-bold">7 000 FCFA d'économie jusqu'au 10 janvier 2027</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 border-4 border-amber-400 shadow-xl text-center mb-10">
+        <h3 class="serif-font text-3xl font-black text-[#4A0E17] mb-3">Pack Complet « Ton talent, ta liberté »</h3>
+        <p class="text-sm text-neutral-600 mb-4">Bonus inclus : <span class="font-mono bg-amber-100 px-2 py-0.5 rounded font-bold">[BONUS]</span></p>
+        <div class="promo-only mb-4">
+          <span class="line-through text-neutral-400 text-lg">9 000 FCFA</span>
+          <div class="text-5xl font-black text-[#4A0E17]">2 000 FCFA</div>
+          <p class="text-xs text-rose-700 font-bold mt-1">Après le 10 janvier 2027, le guide repasse à 9 000 FCFA.</p>
+        </div>
+        <div class="regular-only mb-4">
+          <div class="text-5xl font-black text-[#4A0E17]">9 000 FCFA</div>
+        </div>
+        <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="btn-pulse min-h-[56px] inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white font-black text-lg uppercase">JE COMMENCE MAINTENANT</a>
+        <p class="text-xs text-neutral-500 mt-3">Paiement sécurisé Mobile Money / carte · Accès immédiat au PDF remplissable</p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border-2 border-emerald-400 text-center">
+        <h3 class="serif-font text-2xl font-bold text-[#4A0E17] mb-2">Garantie : Satisfait ou remboursé</h3>
+        <p class="text-sm text-neutral-700">Engagement personnel de Ebollo Clarince Delboise Marie : le risque est pour moi, pas pour toi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 & 19. FAQ (8 QUESTIONS) + DEUX CHEMINS -->
+  <section class="lazy-section reveal py-16 px-4 max-w-4xl mx-auto">
+    <h2 class="serif-font text-2xl sm:text-4xl font-black text-[#4A0E17] text-center mb-8">Questions fréquentes</h2>
+    <div class="space-y-3 mb-14">
+      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <button type="button" onclick="toggleFaq(0)" class="faq-trigger w-full min-h-[52px] p-5 text-left flex items-center justify-between gap-4 font-bold text-[#4A0E17] text-sm sm:text-base cursor-pointer">
+          <span>01. Je n'ai pas de diplôme. Ce guide est-il quand même fait pour moi ?</span>
+          <span id="faq-icon-0" class="text-[#D97706] font-bold">+</span>
+        </button>
+        <div id="faq-body-0" class=" px-5 pb-5 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-4 bg-[#FAF7F2]/50">
+          <p class="mb-3">Oui, à 100 %. Tes futures clientes ne paient pas pour un diplôme encadré au mur : elles paient pour qu'on règle leur problème (un repas bien cuisiné, un CV rédigé en 48 h, une tenue bien coupée, des tresses rapides, une comptabilité claire). Le guide t'apprend à prouver ton savoir-faire en 14 jours sans aucun papier officiel.</p>
+          <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline">
+            ➔ Passer à l'action maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <button type="button" onclick="toggleFaq(1)" class="faq-trigger w-full min-h-[52px] p-5 text-left flex items-center justify-between gap-4 font-bold text-[#4A0E17] text-sm sm:text-base cursor-pointer">
+          <span>02. Je n'ai pas d'argent pour commencer une activité. Comment faire ?</span>
+          <span id="faq-icon-1" class="text-[#D97706] font-bold">+</span>
+        </button>
+        <div id="faq-body-1" class="hidden px-5 pb-5 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-4 bg-[#FAF7F2]/50">
+          <p class="mb-3">Ce système est conçu pour démarrer avec zéro capital de départ. Tu utilises ce que tu as déjà : ton savoir-faire, ton téléphone, WhatsApp Business et un assistant IA gratuit. Et avec la méthode d'acompte enseignée, tes premières clientes financent tes fournitures.</p>
+          <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline">
+            ➔ Passer à l'action maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <button type="button" onclick="toggleFaq(2)" class="faq-trigger w-full min-h-[52px] p-5 text-left flex items-center justify-between gap-4 font-bold text-[#4A0E17] text-sm sm:text-base cursor-pointer">
+          <span>03. Je n'ai pas le temps entre le travail, la maison et les enfants...</span>
+          <span id="faq-icon-2" class="text-[#D97706] font-bold">+</span>
+        </button>
+        <div id="faq-body-2" class="hidden px-5 pb-5 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-4 bg-[#FAF7F2]/50">
+          <p class="mb-3">C'est pour cela qu'existe la Règle des 48 heures : une seule petite action claire par chapitre, faisable en 20 à 30 minutes. Pas besoin d'y passer tes nuits, tu avances étape par étape avec une simple revue rapide chaque dimanche.</p>
+          <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline">
+            ➔ Passer à l'action maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <button type="button" onclick="toggleFaq(3)" class="faq-trigger w-full min-h-[52px] p-5 text-left flex items-center justify-between gap-4 font-bold text-[#4A0E17] text-sm sm:text-base cursor-pointer">
+          <span>04. D'autres femmes font déjà exactement la même chose que moi dans mon quartier...</span>
+          <span id="faq-icon-3" class="text-[#D97706] font-bold">+</span>
+        </button>
+        <div id="faq-body-3" class="hidden px-5 pb-5 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-4 bg-[#FAF7F2]/50">
+          <p class="mb-3">C'est une excellente nouvelle : cela prouve que les gens sortent déjà leur argent pour ce service ! Dans la Partie 2 (test U-F-C-P et enquête de 10 conversations) puis dans la Partie 3, tu apprends à te différencier nettement pour qu'on te choisisse TOI.</p>
+          <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline">
+            ➔ Passer à l'action maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <button type="button" onclick="toggleFaq(4)" class="faq-trigger w-full min-h-[52px] p-5 text-left flex items-center justify-between gap-4 font-bold text-[#4A0E17] text-sm sm:text-base cursor-pointer">
+          <span>05. Comment vais-je recevoir le guide et est-ce utilisable sur mon téléphone ?</span>
+          <span id="faq-icon-4" class="text-[#D97706] font-bold">+</span>
+        </button>
+        <div id="faq-body-4" class="hidden px-5 pb-5 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-4 bg-[#FAF7F2]/50">
+          <p class="mb-3">Dès ton paiement validé par Mobile Money (Orange Money, MTN MoMo, Wave…) ou carte bancaire, tu accèdes immédiatement au téléchargement. C'est un guide pratique PDF remplissable de 50 pages (avec de vrais champs interactifs) : tu peux écrire directement dedans sur ton téléphone/ordinateur ou l'imprimer.</p>
+          <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline">
+            ➔ Passer à l'action maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <button type="button" onclick="toggleFaq(5)" class="faq-trigger w-full min-h-[52px] p-5 text-left flex items-center justify-between gap-4 font-bold text-[#4A0E17] text-sm sm:text-base cursor-pointer">
+          <span>06. Je ne suis pas à l'aise avec la technologie ni avec l'IA...</span>
+          <span id="faq-icon-5" class="text-[#D97706] font-bold">+</span>
+        </button>
+        <div id="faq-body-5" class="hidden px-5 pb-5 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-4 bg-[#FAF7F2]/50">
+          <p class="mb-3">Rassure-toi : si tu sais envoyer un message sur WhatsApp, tu sais commencer dès aujourd'hui. La Partie 3 te guide calmement pour installer WhatsApp Business en 7 jours et te donne 12 prompts IA tout prêts qu'il suffit de copier-coller.</p>
+          <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline">
+            ➔ Passer à l'action maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <button type="button" onclick="toggleFaq(6)" class="faq-trigger w-full min-h-[52px] p-5 text-left flex items-center justify-between gap-4 font-bold text-[#4A0E17] text-sm sm:text-base cursor-pointer">
+          <span>07. Et si je ne sais même pas encore quel est mon talent ?</span>
+          <span id="faq-icon-6" class="text-[#D97706] font-bold">+</span>
+        </button>
+        <div id="faq-body-6" class="hidden px-5 pb-5 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-4 bg-[#FAF7F2]/50">
+          <p class="mb-3">C'est tout l'objet du début du guide : dès le diagnostic de départ sur 24 puis dans le Chapitre 2 avec l'Outil 1 (le Détecteur de talents), tu es guidée pas à pas pour faire émerger ta liste de 10 talents et ton top 3.</p>
+          <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline">
+            ➔ Passer à l'action maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+        <button type="button" onclick="toggleFaq(7)" class="faq-trigger w-full min-h-[52px] p-5 text-left flex items-center justify-between gap-4 font-bold text-[#4A0E17] text-sm sm:text-base cursor-pointer">
+          <span>08. Et si j'applique la méthode et que ça ne marche pas pour moi ?</span>
+          <span id="faq-icon-7" class="text-[#D97706] font-bold">+</span>
+        </button>
+        <div id="faq-body-7" class="hidden px-5 pb-5 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 pt-4 bg-[#FAF7F2]/50">
+          <p class="mb-3">Tu es protégée par l'engagement personnel de l'auteure Ebollo Clarince Delboise Marie : garantie 100 % satisfait ou remboursé. Le risque est entièrement pour moi, pas pour toi.</p>
+          <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center gap-1 font-bold text-[#D97706] hover:underline">
+            ➔ Passer à l'action maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)
+          </a>
+        </div>
+      </div></div>
+
+    <h2 class="serif-font text-2xl sm:text-4xl font-black text-[#4A0E17] text-center mb-6">Dans 90 jours tu seras de toute façon 90 jours plus loin.</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-rose-50 p-6 rounded-2xl border border-rose-300"><h3 class="serif-font font-bold text-rose-950 text-xl mb-2">Chemin 1 : Tu repousses à demain</h3><p class="text-sm text-neutral-700">Dans 90 jours, tu as les mêmes doutes, les mêmes regrets et les mêmes fins de mois.</p></div>
+      <div class="bg-emerald-50 p-6 rounded-2xl border-2 border-emerald-400"><h3 class="serif-font font-bold text-emerald-950 text-xl mb-2">Chemin 2 : Tu agis maintenant</h3><p class="text-sm text-neutral-700 mb-4">Tu construis tes 8 maillons avec les 10 outils et tu vises tes premières clientes payantes.</p><a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-xl bg-emerald-700 text-white font-bold uppercase text-sm">Je choisis le Chemin 2 (<span class="js-dynamic-price">2 000 FCFA</span>)</a></div>
+    </div>
+  </section>
+
+  <!-- 20 & 21. APPEL FINAL & P.-S. -->
+  <section class="lazy-section reveal py-16 px-4 max-w-3xl mx-auto text-center">
+    <h2 class="serif-font text-3xl sm:text-4xl font-black text-[#4A0E17] mb-4">Dernier appel avant passage à l'action</h2>
+    <p class="promo-only text-sm font-bold text-rose-700 mb-6">Tarif de lancement à 2 000 FCFA valable jusqu'au 10 janvier 2027 à 23h59.</p>
+    <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="btn-pulse min-h-[56px] inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white font-black text-lg uppercase mb-10">J'ACHÈTE MON GUIDE (<span class="js-dynamic-price">2 000 FCFA</span>)</a>
+
+    <div class="bg-white rounded-3xl p-6 border border-neutral-200 text-left text-sm space-y-3">
+      <p><strong>P.-S. —</strong> Ce guide PDF remplissable (50 pages, 17 chapitres, 10 outils, 8 annexes) t'apporte la méthode complète Talent → Liberté en 8 maillons avec l'IA.</p>
+      <p><strong>Garantie :</strong> Satisfait ou remboursé. Le risque est pour moi, pas pour toi.</p>
+      <p class="promo-only"><strong>Urgence vraie :</strong> Après le 10 janvier 2027 à 23h59, le guide repasse définitivement à 9 000 FCFA.</p>
+      <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="min-h-[48px] inline-flex items-center font-bold text-[#D97706] hover:underline">➔ Télécharger « Ton talent, ta liberté » maintenant (<span class="js-dynamic-price">2 000 FCFA</span>)</a>
+    </div>
+  </section>
+
+  <!-- BOUTON FLOTTANT WHATSAPP -->
+  <a href="[LIEN_WHATSAPP]" target="_blank" rel="noopener noreferrer" class="fixed bottom-20 md:bottom-6 right-4 z-40 min-h-[48px] inline-flex items-center gap-2 bg-[#25D366] text-white px-4 py-3 rounded-full font-bold text-sm shadow-xl">
+    💬 Une question ?
+  </a>
+
+  <!-- BOUTON STICKY MOBILE -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-amber-200 p-3 md:hidden flex items-center justify-between gap-3">
+    <div>
+      <span class="promo-only text-[10px] line-through text-neutral-400 block">9 000 FCFA</span>
+      <span class="text-lg font-black text-[#4A0E17] js-dynamic-price">2 000 FCFA</span>
+    </div>
+    <a href="https://ibmlupvq.mychariow.com/prd_py1djv7z/checkout" target="_self" class="flex-1 min-h-[50px] inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white font-extrabold text-sm uppercase">J'achète</a>
+  </div>
+
+  <!-- =========================================================================
+       BLOC SCRIPT DATE LIMITE, COMPTE À REBOURS FIXE & ACCORDÉON FAQ
+       =========================================================================
+       COMMENT MODIFIER FACILEMENT LA DATE ET LES PRIX :
+       1. Modifie LAUNCH_DEADLINE_ISO ci-dessous (format ISO avec fuseau Cameroun +01:00).
+       2. Modifie LAUNCH_PRICE et REGULAR_PRICE si besoin.
+
+       RAPPEL TRÈS IMPORTANT POUR MOI :
+       Ce script ne change QUE l'affichage de la page (bandeau, prix, textes promo).
+       Le prix réel du paiement se règle sur Chariow ; je dois le modifier moi-même
+       sur mon tableau de bord Chariow le 11 janvier 2027.
+       ========================================================================= -->
+  <script>
+    (function () {
+      var LAUNCH_DEADLINE_ISO = "2027-01-10T23:59:59+01:00";
+      var LAUNCH_PRICE_TEXT = "2 000 FCFA";
+      var REGULAR_PRICE_TEXT = "9 000 FCFA";
+
+      var deadlineMs = new Date(LAUNCH_DEADLINE_ISO).getTime();
+      var priceEls = document.querySelectorAll('.js-dynamic-price');
+      var countdownEl = document.getElementById('fixed-countdown');
+
+      function applyPricingState() {
+        var nowMs = Date.now();
+        var isExpired = nowMs > deadlineMs;
+
+        if (isExpired) {
+          document.body.classList.add('promo-expired');
+          priceEls.forEach(function (el) { el.textContent = REGULAR_PRICE_TEXT; });
+        } else {
+          document.body.classList.remove('promo-expired');
+          priceEls.forEach(function (el) { el.textContent = LAUNCH_PRICE_TEXT; });
+          if (countdownEl) {
+            var diff = Math.max(0, deadlineMs - nowMs);
+            var s = Math.floor(diff / 1000);
+            var d = Math.floor(s / 86400);
+            var h = Math.floor((s % 86400) / 3600);
+            var m = Math.floor((s % 3600) / 60);
+            var sec = s % 60;
+            countdownEl.textContent = d + "j " + String(h).padStart(2, "0") + "h " + String(m).padStart(2, "0") + "m " + String(sec).padStart(2, "0") + "s";
+          }
+        }
+      }
+
+      applyPricingState();
+      setInterval(applyPricingState, 1000);
+
+      // Accordéon FAQ
+      window.toggleFaq = function (idx) {
+        var body = document.getElementById('faq-body-' + idx);
+        var icon = document.getElementById('faq-icon-' + idx);
+        if (!body) return;
+        var isHidden = body.classList.contains('hidden');
+        body.classList.toggle('hidden');
+        if (icon) icon.textContent = isHidden ? '−' : '+';
+      };
+
+      // Micro-animation d'apparition au scroll
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+      }
+    })();
+  </script>
+</body>
+</html>

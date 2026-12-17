@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 @layer base {
+  html,
   body {
+    overflow-x: hidden;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   h1, h2, h3, h4, .font-serif-display {
@@ -24,13 +26,106 @@
   }
 }
 
+@keyframes float-soft {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+@keyframes petal-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heartbeat-soft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.12);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
 .animate-gentle-pulse {
   animation: gentle-pulse 2.8s infinite ease-in-out;
 }
 
+.animate-float-soft {
+  animation: float-soft 6s infinite ease-in-out;
+}
+
+.animate-fade-up {
+  animation: petal-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-heartbeat-soft {
+  animation: heartbeat-soft 2.6s infinite ease-in-out;
+}
+
+.feminine-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s ease;
+}
+
+@media (hover: hover) {
+  .feminine-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -15px rgba(91, 21, 39, 0.16), 0 8px 18px -10px rgba(217, 119, 6, 0.18);
+  }
+}
+
+.cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.cta-sheen:hover::after {
+  animation: shimmer-sheen 0.85s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-pulse,
+  .animate-float-soft,
+  .animate-fade-up,
+  .animate-heartbeat-soft,
+  .cta-sheen:hover::after {
+    animation: none !important;
+  }
+  .feminine-card {
+    transition: none !important;
+  }
+}
+
 /* CSS Mockup styling */
 .book-spine-shadow {
-  box-shadow: -12px 16px 32px rgba(46, 12, 19, 0.28), 
+  box-shadow: -12px 16px 32px rgba(46, 12, 19, 0.28),
               inset -4px 0 8px rgba(0, 0, 0, 0.25),
               inset 4px 0 6px rgba(255, 255, 255, 0.3);
 }

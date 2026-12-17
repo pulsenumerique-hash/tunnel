@@ -83,7 +83,7 @@ export const LazySection: React.FC<LazySectionProps> = ({
       style={{ minHeight: !isVisible ? minHeight : undefined }}
     >
       {isVisible ? (
-        children
+        <div className="animate-fade-up">{children}</div>
       ) : (
         <div
           className="flex flex-col items-center justify-center p-8 text-neutral-400 animate-pulse text-center"

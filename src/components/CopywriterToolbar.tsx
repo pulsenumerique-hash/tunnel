@@ -65,7 +65,7 @@ export const CopywriterToolbar: React.FC = () => {
                     Boîte à Outils Copywriter & Déploiement
                   </h3>
                   <p className="text-xs text-amber-200/80">
-                    Guide « Ton talent, ta liberté » par les promoteurs de À Cœur Ouvert
+                    Guide « Ton talent, ta liberté » par Ebollo Clarince Delboise Marie
                   </p>
                 </div>
               </div>

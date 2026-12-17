@@ -1,44 +1,47 @@
 import React from 'react';
+import { useLaunchPricing } from '../utils/useLaunchPricing';
 import { BuyButton } from './CommonUI';
-import { HeartCrack, TrendingDown, AlertTriangle, ArrowRight, Check } from 'lucide-react';
+import { HeartCrack, AlertTriangle, ArrowRight } from 'lucide-react';
 
 export const PainAndLoss: React.FC = () => {
+  const { formattedActivePrice } = useLaunchPricing();
+
   const painPhrases = [
     {
-      quote: "« Tout le monde me répète que je suis super douée pour la cuisine, la coiffure ou l'organisation... mais à la fin du mois, mon compte reste désespérément à sec. »",
-      reflection: "Les compliments réchauffent le cœur, mais ils ne paient ni le loyer ni les factures d'électricité."
+      quote: "« Tout le monde me répète que je suis super douée pour la cuisine, la couture ou le conseil... mais à la fin du mois, mon compte reste désespérément à sec. »",
+      reflection: "Les compliments réchauffent le cœur cinq minutes, mais ils ne paient ni le loyer ni les factures d'électricité."
+    },
+    {
+      quote: "« Je sens profondément que je ne vis pas tout ce que je porte en moi, comme si mes vrais dons restaient enfermés sans jamais servir. »",
+      reflection: "Cette frustration silencieuse te ronge : savoir que tu es faite pour plus grand et rester spectatrice de ta propre vie."
     },
     {
       quote: "« Je dois encore baisser la tête et demander 5 000 ou 10 000 FCFA pour mes besoins personnels, mes mèches ou mon propre crédit téléphonique. »",
       reflection: "Cette dépendance quotidienne te pèse lourdement sur la gorge et étouffe ta fierté de femme."
     },
     {
-      quote: "« Je vois passer sur WhatsApp et Facebook des filles moins talentueuses que moi qui vendent tous les jours et s'achètent ce qu'elles veulent. »",
+      quote: "« Je vois passer les opportunités autour de moi pendant que d'autres femmes moins douées osent vendre sur WhatsApp et encaissent chaque semaine. »",
       reflection: "Tu te demandes avec amertume : qu'est-ce qu'elles ont compris que je n'arrive pas à débloquer ?"
     },
     {
-      quote: "« Mon salaire actuel ou ma petite bourse disparaît dès le 5 du mois dans les charges et le transport. »",
+      quote: "« Mon salaire actuel ou ma petite bourse disparaît dès le 5 du mois dans le transport, le loyer et les charges de la maison. »",
       reflection: "Travailler dur du matin au soir pour n'avoir aucun reste d'argent te vide moralement."
     },
     {
       quote: "« Quand une amie ou une tante me demande un service, je n'ose jamais fixer un vrai prix de peur de paraître ingrate ou cupide. »",
-      reflection: "Résultat : tu passes des journées entières à travailler gratuitement pendant que les autres profitent."
+      reflection: "Résultat : tu passes des journées entières à travailler gratuitement pendant que les autres profitent de ton talent."
     },
     {
-      quote: "« J'ai plein d'idées brillantes dans la tête, mais quand je me lève le matin, je ne sais pas par quel bout commencer. »",
-      reflection: "La surcharge mentale te paralyse, les semaines défilent et rien de concret ne se matérialise."
+      quote: "« J'ai plein d'idées brillantes dans la tête, mais je ne sais pas laquelle choisir ni comment prouver que je suis capable avant de vendre. »",
+      reflection: "La surcharge mentale te paralyse, les mois défilent et rien de concret ne se matérialise."
     },
     {
-      quote: "« On m'a dit qu'il fallait un gros capital, un sponsor ou une boutique pour se lancer. Comme je n'en ai pas, j'attends. »",
-      reflection: "Cette croyance toxique t'a déjà fait perdre des mois précieux alors que d'autres démarrent de leur salon."
+      quote: "« On m'a dit qu'il fallait un gros capital, un sponsor ou une boutique pour démarrer. Et j'ai l'impression que l'IA et le digital sont réservés aux informaticiennes. »",
+      reflection: "Ces deux mythes t'ont déjà fait perdre des mois précieux alors qu'un téléphone et WhatsApp suffisent pour commencer."
     },
     {
-      quote: "« J'ai peur d'annoncer mon offre, peur qu'on me dise que c'est trop cher, et peur du regard moqueur de la famille. »",
-      reflection: "La peur du rejet te maintient dans l'ombre pendant que ton potentiel financier s'endort."
-    },
-    {
-      quote: "« Les années passent vite. Je sens au fond de mes tripes que je vaux 10 fois mieux que la vie étriquée que je mène aujourd'hui. »",
-      reflection: "Ce sentiment d'injustice silencieuse est le signe indéniable qu'il est temps de reprendre ton destin en main."
+      quote: "« Les mois passent vite. Je sens au fond de mes tripes que je vaux 10 fois mieux que la vie étriquée que je mène aujourd'hui. »",
+      reflection: "Ce sentiment d'injustice intérieure est le signal exact qu'il est temps de construire ta liberté maillon après maillon."
     }
   ];
 
@@ -55,7 +58,7 @@ export const PainAndLoss: React.FC = () => {
             Dis-moi franchement… Combien de fois t'es-tu reconnue là-dedans ?
           </h2>
           <p className="text-base sm:text-lg text-neutral-600">
-            Lis ces phrases lentement. Si au moins 3 d'entre elles résonnent dans ta poitrine, sache que tu n'es ni folle, ni paresseuse. Tu es simplement une femme douée à qui l'on n'a jamais transmis la bonne boussole.
+            Lis ces phrases lentement. Si au moins 3 d'entre elles résonnent dans ta poitrine, tu n'es ni en retard, ni incapable. Il te manque simplement le chemin exact entre ce que tu es et ce que tu gagnes.
           </p>
         </div>
 
@@ -90,12 +93,12 @@ export const PainAndLoss: React.FC = () => {
               Tu as reconnu ta propre voix ?
             </h3>
             <p className="text-sm text-neutral-700">
-              Ce n'est pas une fatalité. C'est le signal exact qu'il te manque juste un maillon entre ce que tu sais faire et l'argent liquide.
+              Ce n'est pas une fatalité. Regarde combien cette attente te coûte déjà, puis découvre la chaîne exacte en 8 maillons.
             </p>
           </div>
           <a
             href="#section-6-revelation"
-            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5B1527] text-white text-xs sm:text-sm font-bold hover:bg-[#3B0A16] transition-colors"
+            className="shrink-0 min-h-[48px] inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#5B1527] text-white text-xs sm:text-sm font-bold hover:bg-[#3B0A16] transition-colors"
           >
             <span>Voir la révélation</span>
             <ArrowRight className="w-4 h-4" />
@@ -105,25 +108,23 @@ export const PainAndLoss: React.FC = () => {
 
       {/* 5. AGITATION (AVERSION À LA PERTE) */}
       <section id="section-5-agitation" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#4A0E17] text-white relative overflow-hidden">
-        {/* Pattern overlay */}
         <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
 
         <div className="max-w-4xl mx-auto relative z-10 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 text-xs font-bold uppercase tracking-wider mb-6">
             <AlertTriangle className="w-4 h-4 text-amber-300" />
-            <span>Le coût invisible et silencieux de l'inaction</span>
+            <span>Le coût invisible de l'inaction</span>
           </div>
 
           <h2 className="font-serif-display text-2xl sm:text-4xl md:text-5xl font-black text-amber-100 leading-tight mb-6">
             Chaque mois qui passe sans agir<br className="hidden sm:inline" />
-            <span className="text-[#F59E0B]"> te coûte DÉJÀ de l'argent.</span>
+            <span className="text-[#F59E0B]"> te coûte déjà de l'argent.</span>
           </h2>
 
           <p className="text-base sm:text-lg text-neutral-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-            On croit souvent que ne rien faire ne coûte rien. C'est l'illusion la plus destructrice. Regarde ce que ton inaction t'enlève discrètement chaque jour :
+            On croit souvent que repousser au mois prochain est gratuit. C'est faux. Faisons ensemble un calcul simple et honnête :
           </p>
 
-          {/* Loss Aversion Math Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10 text-left">
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15">
               <span className="text-xs font-extrabold uppercase tracking-wider text-amber-300 block mb-2">
@@ -133,7 +134,7 @@ export const PainAndLoss: React.FC = () => {
                 50 000 FCFA
               </span>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Le montant d'un petit complément d'activité réaliste qui t'échappe chaque 30 jours (la popote, le crédit, les factures sans stress).
+                De plus par mois : un petit complément réaliste qui t'échappe chaque 30 jours (la popote, le crédit, les factures).
               </p>
             </div>
 
@@ -148,7 +149,7 @@ export const PainAndLoss: React.FC = () => {
                 600 000 FCFA
               </span>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Plus d'un demi-million de FCFA qui auraient pu rembourser tes dettes, payer l'avance d'un loyer ou sécuriser ta famille.
+                Plus d'un demi-million de FCFA qui auraient pu payer une formation, alléger tes dettes ou sécuriser ta famille.
               </p>
             </div>
 
@@ -160,20 +161,19 @@ export const PainAndLoss: React.FC = () => {
                 3 000 000 FCFA
               </span>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Trois millions de FCFA évaporés dans les doutes et les « je verrai demain », pendant que le coût de la vie ne cesse de grimper.
+                Trois millions de FCFA envolés en doutes et en « je verrai plus tard », pendant que le coût de la vie monte.
               </p>
             </div>
           </div>
 
           <div className="bg-black/30 rounded-2xl p-4 border border-white/10 max-w-2xl mx-auto mb-10 text-xs text-neutral-300 italic">
-            * <strong>Note d'honnêteté :</strong> Ce calcul de 50 000 FCFA/mois est une illustration mathématique pour mesurer le coût de l'attente, non une promesse de gain automatique. Les résultats dépendent de ton passage à l'action.
+            * <strong>Repère de calcul :</strong> Exemple mathématique basé sur un complément de 50 000 FCFA/mois pour mesurer concrètement ce que représente l'attente dans le temps.
           </div>
 
-          {/* Call to action repetition (Rule of 2-3 sections) */}
           <div className="pt-2">
             <BuyButton
-              label="JE VEUX ARRÊTER DE PERDRE DE L'ARGENT (2 000 FCFA)"
-              subtext="Un investissement minime pour récupérer le contrôle de tes finances"
+              label={`J'ARRÊTE DE PERDRE CES MOIS (${formattedActivePrice})`}
+              subtext="Passe à l'action aujourd'hui avec un plan structuré en 90 jours"
               badge="Accès immédiat au guide complet"
             />
           </div>
